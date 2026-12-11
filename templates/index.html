@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blush AI | Document Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <a href="/" class="brand">
+            <span class="brand-mark">B</span>
+            <span class="brand-name">Blush AI</span>
+        </a>
+
+        <nav class="nav">
+            <button class="nav-item active" id="homeNav">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
+                <span>Overview</span>
+            </button>
+
+            <button class="nav-item" id="newDocumentBtn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span>New document</span>
+            </button>
+
+            <button class="nav-item" id="summarizeBtn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                <span>Summary</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="profile-avatar">M</div>
+                <div class="profile-info">
+                    <strong>My Workspace</strong>
+                    <span>Personal account</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="breadcrumb">Workspace / Document Assistant</div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                <span>Ready</span>
+            </div>
+        </header>
+
+
+        <div class="content">
+
+            <section class="upload-section" id="uploadSection">
+
+                <div class="intro">
+                    <h1>Understand your documents</h1>
+                    <p>Upload a PDF to ask questions, get summaries and explore its content.</p>
+                </div>
+
+                <div class="upload-box" id="dropZone">
+
+                    <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden>
+
+                    <svg class="upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+
+                    <h2>Drag and drop your PDF here</h2>
+
+                    <p>or <button class="browse-btn" id="browseBtn" type="button">browse files</button></p>
+
+                    <span class="upload-note">PDF, up to 10 MB</span>
+
+                </div>
+
+                <div class="upload-message" id="uploadMessage" role="status"></div>
+
+                <ul class="capabilities">
+                    <li><strong>Ask questions.</strong> Get answers based on your document.</li>
+                    <li><strong>Generate summaries.</strong> Understand lengthy content faster.</li>
+                    <li><strong>Explore concepts.</strong> Break down complex information.</li>
+                </ul>
+
+            </section>
+
+
+            <section class="workspace-section hidden" id="workspaceSection">
+
+                <div class="document-bar">
+                    <div class="document-icon">PDF</div>
+
+                    <div class="document-info">
+                        <h2 id="documentName">Document.pdf</h2>
+                        <p id="documentPages">Document ready</p>
+                    </div>
+
+                    <button class="text-btn" id="newUploadBtn" type="button">Upload another</button>
+                </div>
+
+
+                <div class="workspace-grid">
+
+                    <div class="panel chat">
+
+                        <div class="panel-header">
+                            <h2>Ask your document</h2>
+                        </div>
+
+                        <div class="chat-messages" id="chatMessages" aria-live="polite">
+
+                            <div class="message assistant-message">
+                                <div class="message-avatar">B</div>
+                                <div class="message-content">
+                                    <p>Your document is ready. What would you like to know?</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="suggestions">
+                            <button class="suggestion-btn" data-question="Summarize this document.">Summarize document</button>
+                            <button class="suggestion-btn" data-question="What are the main topics discussed?">Main topics</button>
+                            <button class="suggestion-btn" data-question="Explain the most important concepts.">Key concepts</button>
+                        </div>
+
+                        <form class="chat-input" id="chatForm">
+                            <input type="text" id="questionInput"
+                                   placeholder="Ask a question about your document"
+                                   autocomplete="off">
+
+                            <button type="submit" class="send-btn" aria-label="Send question">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                            </button>
+                        </form>
+
+                    </div>
+
+
+                    <aside class="panel tools">
+
+                        <div class="panel-header">
+                            <h2>Summary</h2>
+                        </div>
+
+                        <button class="primary-btn" id="summaryTool" type="button">Generate summary</button>
+
+                        <div class="summary-result hidden" id="summaryResult"></div>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <footer>Blush AI · Document intelligence</footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
