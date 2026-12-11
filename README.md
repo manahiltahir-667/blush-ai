@@ -133,6 +133,12 @@ This project provided practical experience with:
 - Support for additional document formats.
 - Improved error handling and response streaming.
 
+## Screenshots
+
+### Upload Screen
+
+![Blush AI Upload Screen](screenshots/upload-screen.png)
+
 ## Author
 
 **Manahil Tahir**
